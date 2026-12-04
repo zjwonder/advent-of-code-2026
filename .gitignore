@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# TypeScript & Build Output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment Variables
+.env
+.env.local
+
+# Advent of Code Puzzle Inputs
+inputs/
+*.txt
+!README.txt
+
+# Logs & Caches
+logs/
+*.log
+npm-debug.log*
+.eslintcache
+.cache/
+
+# Editor Files
+.vscode/*
+!.vscode/extensions.json
