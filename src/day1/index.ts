@@ -14,22 +14,22 @@ const topThree = new Map<string, number>([
 
 const file = await open(fileName);
 
-for await (var line of file.readLines())
+for await (var currId of file.readLines())
 {
-    var currentCount = idMap.get(line);
+    var prevCount = idMap.get(currId);
 
-    var newCount = currentCount ? currentCount++ : 1;
+    var currCount = prevCount ? prevCount+1 : 1;
 
-    // Add id to list or increment existing kvp
-    idMap.set(line, newCount);
+    // Add id to list or increment existing value
+    idMap.set(currId, currCount);
 
     // Compare against top 3 vals and replace one if applicable
     for (const kvp of topThree) {
-        const id = kvp[0];
-        const currentTopCount = kvp[1];
-        if (newCount > currentTopCount) {
-            topThree.delete(id);
-            topThree.set(line, newCount);
+        const currTopId = kvp[0];
+        const currTopCount = kvp[1];
+        if (currCount > currTopCount) {
+            topThree.delete(currTopId);
+            topThree.set(currId, currCount);
             break; // break if condition match to prevent replacing multiple
         }
     };
