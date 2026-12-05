@@ -1,6 +1,7 @@
 import { open } from 'node:fs/promises';
+import { getBasePath } from '../utils.js';
 
-const fileName = 'c://repos/advent-of-code-2026/src/day1/input.txt';
+const fileName = getBasePath().concat('day1/input.txt');
 
 // Key = id, val = count
 const idMap = new Map<string, number>();
