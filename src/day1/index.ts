@@ -6,13 +6,6 @@ const fileName = getBasePath().concat('day1/input.txt');
 // Key = id, val = count
 const idMap = new Map<string, number>();
 
-// Key = id, val = count
-const topThree = new Map<string, number>([
-    ["fizz", 0],
-    ["buzz", 0],
-    ["fizzbuzz", 0]
-]);
-
 const file = await open(fileName);
 
 for await (var currId of file.readLines())
@@ -23,19 +16,25 @@ for await (var currId of file.readLines())
 
     // Add id to list or increment existing value
     idMap.set(currId, currCount);
-
-    // Compare against top 3 vals and replace one if applicable
-    for (const kvp of topThree) {
-        const currTopId = kvp[0];
-        const currTopCount = kvp[1];
-        if (currCount > currTopCount) {
-            topThree.delete(currTopId);
-            topThree.set(currId, currCount);
-            break; // break if condition match to prevent replacing multiple
-        }
-    };
 }
 
 file.close();
 
-console.log(topThree);
+var orderedIds = ["fizzbuzz"];
+
+idMap.forEach((count, id) => {
+    if (count > (idMap.get(orderedIds[0]) ?? 0)) {
+        orderedIds.unshift(id);
+    }
+    else if (count <= (idMap.get(orderedIds[0]) ?? 0)) {
+        orderedIds.push(id);
+    }
+});
+
+var val1 = parseInt(orderedIds[0]);
+var val2 = parseInt(orderedIds[1]);
+var val3 = parseInt(orderedIds[2]);
+
+// console.log(val1, "(appeared )  *", val2, "*", val3, "=", val1 * val2 * val3);
+
+console.log(`${val1} (${idMap.get(orderedIds[0])}) * ${val2} (${idMap.get(orderedIds[1])}) * ${val3} (${idMap.get(orderedIds[2])}) = ${val1 * val2 * val3}`);
