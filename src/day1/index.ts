@@ -26,4 +26,11 @@ var val1 = parseInt(sortedMap[0][0]);
 var val2 = parseInt(sortedMap[1][0]);
 var val3 = parseInt(sortedMap[2][0]);
 
-console.log(`${val1} (${sortedMap[0][1]}) * ${val2} (${sortedMap[1][1]}) * ${val3} (${sortedMap[2][1]}) = ${val1 * val2 * val3}`);
+console.log(`Part 1: ${val1} (${sortedMap[0][1]}) * ${val2} (${sortedMap[1][1]}) * ${val3} (${sortedMap[2][1]}) = ${val1 * val2 * val3}`);
+
+var length = sortedMap.length;
+var val4 = parseInt(sortedMap[length-1][0]);
+var val5 = parseInt(sortedMap[length-2][0]);
+var val6 = parseInt(sortedMap[length-3][0]);
+
+console.log(`Part 2: ${val4} (${sortedMap[length-1][1]}) * ${val5} (${sortedMap[length-2][1]}) * ${val6} (${sortedMap[length-3][1]}) = ${val4 * val5 * val6}`);
