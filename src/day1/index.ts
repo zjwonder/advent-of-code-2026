@@ -20,21 +20,10 @@ for await (var currId of file.readLines())
 
 file.close();
 
-var orderedIds = ["fizzbuzz"];
+var sortedMap = Array.from(idMap).sort((a, b) => b[1] - a[1]);
 
-idMap.forEach((count, id) => {
-    if (count > (idMap.get(orderedIds[0]) ?? 0)) {
-        orderedIds.unshift(id);
-    }
-    else if (count <= (idMap.get(orderedIds[0]) ?? 0)) {
-        orderedIds.push(id);
-    }
-});
+var val1 = parseInt(sortedMap[0][0]);
+var val2 = parseInt(sortedMap[1][0]);
+var val3 = parseInt(sortedMap[2][0]);
 
-var val1 = parseInt(orderedIds[0]);
-var val2 = parseInt(orderedIds[1]);
-var val3 = parseInt(orderedIds[2]);
-
-// console.log(val1, "(appeared )  *", val2, "*", val3, "=", val1 * val2 * val3);
-
-console.log(`${val1} (${idMap.get(orderedIds[0])}) * ${val2} (${idMap.get(orderedIds[1])}) * ${val3} (${idMap.get(orderedIds[2])}) = ${val1 * val2 * val3}`);
+console.log(`${val1} (${sortedMap[0][1]}) * ${val2} (${sortedMap[1][1]}) * ${val3} (${sortedMap[2][1]}) = ${val1 * val2 * val3}`);
