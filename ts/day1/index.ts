@@ -1,5 +1,5 @@
 import { open } from 'node:fs/promises';
-import { getBasePath } from '../utils.js';
+import { getBasePath } from '../../ts/utils.js';
 
 const fileName = getBasePath().concat('day1/input.txt');
 
